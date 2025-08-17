@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 py-12">
+  <div class="card fade-in">
+    <h2 class="card-title">Decrypt PDF</h2>
+    <form action="{{ url_for('decrypt') }}" method="post" enctype="multipart/form-data" class="space-y-4">
+      <div>
+        <label class="label">Encrypted PDF</label>
+        <input class="input" type="file" name="pdf_file" accept="application/pdf" required>
+      </div>
+      <div>
+        <label class="label">Password</label>
+        <input class="input" type="password" name="password" placeholder="The same password used to encrypt" required>
+      </div>
+      <div class="flex items-center gap-3">
+        <input type="checkbox" id="use_location" name="use_location" class="h-4 w-4">
+        <label for="use_location" class="text-sm text-slate-600">Use my current location</label>
+      </div>
+      <input type="hidden" name="lat" id="lat">
+      <input type="hidden" name="lon" id="lon">
+      <button class="btn-primary w-full" type="submit">Decrypt & Download</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const cb = document.getElementById('use_location');
+  cb?.addEventListener('change', async () => {
+    if (cb.checked) {
+      if (!navigator.geolocation) {
+        alert('Geolocation not supported'); cb.checked = false; return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById('lat').value = pos.coords.latitude;
+          document.getElementById('lon').value = pos.coords.longitude;
+        },
+        err => { alert('Could not get location: ' + err.message); cb.checked = false; }
+      );
+    } else {
+      document.getElementById('lat').value = '';
+      document.getElementById('lon').value = '';
+    }
+  });
+</script>
+{% endblock %}

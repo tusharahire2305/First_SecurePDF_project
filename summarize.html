@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 py-12">
+  <div class="card fade-in">
+    <h2 class="card-title">Summarize PDF</h2>
+    <form action="{{ url_for('summarize') }}" method="post" enctype="multipart/form-data" class="space-y-4">
+      <div>
+        <label class="label">PDF file</label>
+        <input class="input" type="file" name="pdf_file" accept="application/pdf" required>
+      </div>
+      <div>
+        <label class="label">Sentences</label>
+        <input class="input" type="number" min="3" max="12" name="sentences" value="{{ last_sentences or 5 }}">
+      </div>
+      <button class="btn-primary w-full" type="submit">Generate Summary</button>
+    </form>
+
+    {% if summary %}
+    <div class="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 fade-in">
+      <h3 class="font-semibold mb-2">Summary</h3>
+      <pre class="whitespace-pre-wrap text-sm">{{ summary }}</pre>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

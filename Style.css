@@ -1,0 +1,19 @@
+/* Tailwind utility classes handle most styles; these add some components */
+.btn-primary {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition shadow;
+}
+.btn-soft {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-xl bg-slate-200 text-slate-800 hover:bg-slate-300 transition;
+}
+.card {
+  @apply bg-white rounded-2xl p-6 shadow-md border border-slate-200;
+}
+.card-title {
+  @apply text-xl font-semibold tracking-tight mb-4;
+}
+.label {
+  @apply block text-sm text-slate-600 mb-1;
+}
+.input {
+  @apply w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white;
+}
